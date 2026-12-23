@@ -67,7 +67,7 @@ jobs:
 
       - name: Upload built docs as a regular artefact
         if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bayes-hdc-html-docs
           path: docs/_build/html
