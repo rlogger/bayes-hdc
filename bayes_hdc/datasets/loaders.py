@@ -31,7 +31,7 @@ def _import_sklearn() -> tuple[Any, Any]:
     except ImportError as e:  # pragma: no cover — user-environment-dependent
         raise ImportError(
             "bayes_hdc.datasets requires scikit-learn. Install with "
-            "`pip install bayes-hdc[datasets]` or `pip install scikit-learn`."
+            "`pip install 'bayes-hdc[datasets]>=0.5.0a1'` or `pip install scikit-learn`."
         ) from e
     return sk_datasets, sk_model_selection
 
