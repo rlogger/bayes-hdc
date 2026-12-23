@@ -66,12 +66,14 @@ thing. Every type is a JAX pytree, so ``jit``, ``vmap``, ``grad``,
 Install
 -------
 
+The current PyPI release is a pre-release:
+
 .. code-block:: bash
 
-   pip install -e .                # core
-   pip install -e ".[examples]"    # + matplotlib + scikit-learn
-   pip install -e ".[dev]"         # + pytest, ruff, mypy
-
+   pip install "bayes-hdc>=0.5.0a1"
+   
+For installation from source and optional extras, see :doc:`installation`.
+   
 Status
 ------
 
@@ -79,8 +81,8 @@ Alpha. Gaussian and Dirichlet posteriors, conformal prediction
 (classifier, regressor, and one-class anomaly detector), temperature
 calibration, probabilistic resonator, posterior predictive checks,
 streaming Bayesian updates, multi-device sharding, 11 standard HDC
-datasets, and equivariance verifiers. **644 tests, 92 % line
-coverage**, Ubuntu + macOS × Python 3.9–3.13 on every push.
+datasets, and equivariance verifiers. CI runs tests on Ubuntu and macOS
+across Python 3.9–3.13.
 
 The public API may shift before 1.0; behaviour changes are called out in
 ``CHANGELOG.md``.
