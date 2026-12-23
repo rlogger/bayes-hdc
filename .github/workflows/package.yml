@@ -1,0 +1,36 @@
+name: Package
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and check distributions
+        run: |
+          python -m pip install --upgrade build twine
+          python -m build
+          python -m twine check dist/*
+      - name: Install and import wheel
+        run: |
+          python -m pip install dist/*.whl
+          python -m pip check
+          cd "$RUNNER_TEMP"
+          python -c "import bayes_hdc; print(bayes_hdc.__file__)"
+      - name: Test installed wheel
+        run: |
+          wheel=(dist/*.whl)
+          python -m pip install "${wheel[0]}[dev,datasets,examples]"
+          mkdir -p "$RUNNER_TEMP/wheel-tests"
+          cp -R tests pyproject.toml "$RUNNER_TEMP/wheel-tests/"
+          cd "$RUNNER_TEMP/wheel-tests"
+          python -m pytest -k "not benchmark"
+          
