@@ -5,10 +5,14 @@ Requirements
 ------------
 
 * Python 3.9+
-* JAX 0.4.20+
-* jaxlib 0.4.20+
+* JAX 0.4.25+
+* jaxlib 0.4.27+
 
-Bayes-HDC is currently in **alpha** and is not yet published to PyPI.
+The current PyPI release is a pre-release:
+
+.. code-block:: bash
+
+   pip install "bayes-hdc>=0.5.0a1"
 
 Installing from Source
 ----------------------
