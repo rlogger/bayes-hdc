@@ -27,7 +27,7 @@
 Hyperdimensional computing is fast, noise-robust, and edge-friendly — but its
 predictions are raw similarity scores with no notion of confidence.
 **bayes-hdc** fixes that: calibrated probabilities, conformal prediction sets,
-and anomaly detection with a *guaranteed* false-positive rate, all in JAX.
+and anomaly detection with a marginal false-positive guarantee under exchangeability, all in JAX.
 
 The current PyPI release is a pre-release:
 
@@ -35,10 +35,10 @@ The current PyPI release is a pre-release:
 pip install "bayes-hdc>=0.5.0a1"
 ```
 
-## Anomaly detection with a guaranteed false-positive rate
+## Anomaly detection with a finite-sample false-positive guarantee
 
-Fit on normal data only. Flag outliers at a false-positive rate that holds by
-theorem, not by threshold tuning — finite-sample, distribution-free.
+Fit on normal data only. Under exchangeability of normal calibration and test data,
+the marginal false-positive rate is bounded by the target in finite samples.
 
 <p align="center">
   <picture>
@@ -76,11 +76,14 @@ temperature-scaled probabilities and conformal sets:
 ```python
 from bayes_hdc import TemperatureCalibrator, ConformalClassifier
 
-probs = TemperatureCalibrator.create().fit(logits_cal, y_cal).calibrate(logits_test)
+# Assume separate temperature, conformal-calibration, and test splits.
+calibrator = TemperatureCalibrator.create().fit(logits_temp, y_temp)
+probs_cal = calibrator.calibrate(logits_cal)
+probs = calibrator.calibrate(logits_test)
 
 conformal = ConformalClassifier.create(alpha=0.1).fit(probs_cal, y_cal)
 sets      = conformal.predict_set(probs)        # (n, k) bool mask
-coverage  = conformal.coverage(probs, y_test)   # >= 1-alpha in expectation (marginal)
+coverage = conformal.coverage(probs, y_test)  # empirical coverage; guarantee is marginal under exchangeability
 ```
 
 scikit-learn users get the whole thing as a drop-in estimator:
