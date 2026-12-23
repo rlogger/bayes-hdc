@@ -29,8 +29,10 @@ predictions are raw similarity scores with no notion of confidence.
 **bayes-hdc** fixes that: calibrated probabilities, conformal prediction sets,
 and anomaly detection with a *guaranteed* false-positive rate, all in JAX.
 
+The current PyPI release is a pre-release:
+
 ```bash
-pip install bayes-hdc
+pip install "bayes-hdc>=0.5.0a1"
 ```
 
 ## Anomaly detection with a guaranteed false-positive rate
