@@ -19,7 +19,7 @@ hyperdimensional-computing models with the usual ``fit`` / ``predict`` /
     det.score_samples(X_test)           # higher = more normal
     det.pvalue(X_test)                  # split-conformal p-values
 
-scikit-learn is an optional dependency (``pip install bayes-hdc[examples]``
+scikit-learn is an optional dependency (``pip install 'bayes-hdc[examples]>=0.5.0a1'``
 or ``pip install scikit-learn``). Importing this module without it raises a
 clear error; the rest of bayes-hdc has no scikit-learn dependency.
 
@@ -48,7 +48,7 @@ try:
 except ImportError as exc:  # pragma: no cover - exercised only without sklearn
     raise ImportError(
         "bayes_hdc.sklearn requires scikit-learn. Install it with "
-        "`pip install scikit-learn` or `pip install bayes-hdc[examples]`."
+        "`pip install scikit-learn` or `pip install 'bayes-hdc[examples]>=0.5.0a1'`."
     ) from exc
 
 from bayes_hdc import MAP, KernelEncoder, ProjectionEncoder
