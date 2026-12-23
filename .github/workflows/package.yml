@@ -25,3 +25,12 @@ jobs:
           python -m pip check
           cd "$RUNNER_TEMP"
           python -c "import bayes_hdc; print(bayes_hdc.__file__)"
+      - name: Test installed wheel
+        run: |
+          wheel=(dist/*.whl)
+          python -m pip install "${wheel[0]}[dev,datasets,examples]"
+          mkdir -p "$RUNNER_TEMP/wheel-tests"
+          cp -R tests pyproject.toml "$RUNNER_TEMP/wheel-tests/"
+          cd "$RUNNER_TEMP/wheel-tests"
+          python -m pytest -k "not benchmark"
+          
