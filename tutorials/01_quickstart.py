@@ -19,13 +19,13 @@ from __future__ import annotations
 # =====================================================================
 # 1. Install
 # ---------------------------------------------------------------------
-# Bayes-HDC is on PyPI:
+# Bayes-HDC is available as a prerelease on PyPI:
 #
-#     pip install bayes-hdc
+#   pip install "bayes-hdc>=0.5.0a1"
 #
 # CPU JAX is pulled in as a default. For GPU/TPU follow the JAX install
 # matrix at https://jax.readthedocs.io/en/latest/installation.html and
-# `pip install bayes-hdc --no-deps` to layer it on top.
+# `pip install "bayes-hdc>=0.5.0a1" --no-deps` to layer it on top.
 # =====================================================================
 # =====================================================================
 # 2. A Gaussian hypervector + bind in 4 lines
