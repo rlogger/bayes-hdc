@@ -4,7 +4,7 @@
 """Plotting helpers for calibration and coverage diagnostics.
 
 This module is optional. It requires :mod:`matplotlib` — install with
-``pip install bayes-hdc[examples]`` or ``pip install matplotlib``. All
+``pip install 'bayes-hdc[examples]>=0.5.0a1'`` or ``pip install matplotlib``. All
 functions raise a friendly :class:`ImportError` if matplotlib is missing.
 
 Two helpers are provided:
@@ -36,7 +36,7 @@ def _require_matplotlib() -> Any:
     except ImportError as e:  # pragma: no cover — user-environment dependent
         raise ImportError(
             "bayes_hdc.plots requires matplotlib. Install with "
-            "`pip install bayes-hdc[examples]` or `pip install matplotlib`."
+            "`pip install 'bayes-hdc[examples]>=0.5.0a1'` or `pip install matplotlib`."
         ) from e
     return plt
 
